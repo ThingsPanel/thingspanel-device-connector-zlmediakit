@@ -6,7 +6,7 @@ metadata:
   connectorKey: zlmediakit
   version: "1.0.0"
 spec:
-  image: ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit:1.0.0
+  image: ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit@sha256:bbb4b1cc0130b3a29e18410ed4c5a567c9682487400d8ba60f952c382674983a
   httpPort: 9001
   healthCheckPath: /health
   mqttTopicPrefix: "plugin/zlmediakit/"
