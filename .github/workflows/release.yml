@@ -17,9 +17,44 @@ jobs:
           go-version: '1.22.x'
       - run: go test -race ./...
       - run: go vet ./...
+  upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.x'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Start isolated upstream
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/zlm-test"
+          python3 - <<'PYCONFIG'
+          import configparser,secrets,pathlib,os
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'zlm-test'
+          secret=secrets.token_hex(24);(root/'secret').write_text(secret)
+          cfg=configparser.ConfigParser()
+          cfg.read_dict({'api':{'secret':secret},'http':{'port':'80','sslport':'0'},'rtsp':{'port':'554','sslport':'0'},'rtmp':{'port':'1935','sslport':'0'},'rtc':{'port':'0'},'srt':{'port':'0'},'shell':{'port':'0'},'rtp_proxy':{'port':'0'},'protocol':{'enable_rtsp':'1','enable_rtmp':'1','enable_hls':'1','hls_demand':'0'}})
+          with (root/'config.ini').open('w') as f:cfg.write(f)
+          PYCONFIG
+          docker run -d --name tp-zlm-ci --cpus=0.5 --memory=256m --pids-limit=64 \
+            -p 127.0.0.1:59680:80 -p 127.0.0.1:59654:554 -p 127.0.0.1:59635:1935 \
+            -v "$RUNNER_TEMP/zlm-test/config.ini:/opt/media/conf/config.ini:ro" \
+            zlmediakit/zlmediakit:master ./MediaServer -c ../conf/config.ini -t 1 -l 0
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:59680/ >/dev/null && break || sleep 1; done
+          docker inspect tp-zlm-ci --format '{{.Image}}'
+      - name: Decode real synthetic media and verify unregister
+        run: go test -race -v -run TestRealZLMediaKit .
+        env:
+          ZLM_REAL_HTTP: http://127.0.0.1:59680
+          ZLM_REAL_RTMP: rtmp://127.0.0.1:59635
+          ZLM_REAL_RTSP: rtsp://127.0.0.1:59654
+          ZLM_REAL_SECRET_FILE: ${{ runner.temp }}/zlm-test/secret
+      - if: always()
+        run: docker rm -f tp-zlm-ci || true
   image:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: test
+    needs: [test, upstream]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
