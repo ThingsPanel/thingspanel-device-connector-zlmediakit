@@ -42,7 +42,7 @@
     "form": true,
     "discovery_merged": true,
     "telemetry_readback": false,
-    "blocker": "shared local backend restarting with exit 2; direct API refused connection"
+    "blocker": "shared local backend observed Restarting(2), later running but both health/setup APIs still refused connections; Docker inspect/logs/control calls also timed out"
   },
   "market": {
     "version": "1.0.0",
