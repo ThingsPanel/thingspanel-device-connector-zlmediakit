@@ -1,0 +1,37 @@
+{
+  "id": "zlmediakit",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "ZLMediaKit video streams via existing REST API",
+  "image_id": "sha256:2b57a9e3507a1d6663cbabfd8bc222a1008052804818807b9c40c3da5e8a0030",
+  "image_platform": "linux/amd64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=zlmediakit",
+    "CONNECTOR_INSTANCE_ID=zlmediakit-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "zlmediakit",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "ZLMediaKit 视频流",
+      "service_type": 2,
+      "description": "ZLMediaKit video streams via existing REST API",
+      "config": {
+        "sub_topic_prefix": "plugin/zlmediakit/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}

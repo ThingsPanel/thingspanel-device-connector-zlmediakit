@@ -1,0 +1,14 @@
+{
+  "id": "bf9c7d60-e28d-43f8-a364-71630967b47b",
+  "plugin_id": "zlmediakit",
+  "version": "1.0.0",
+  "status": "pending",
+  "image": "ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit@sha256:bbb4b1cc0130b3a29e18410ed4c5a567c9682487400d8ba60f952c382674983a",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "category": "device",
+  "submitted_at": "2026-12-29T00:11:28.487979Z",
+  "manifest_sha256": "d49c2b09dd6a8ee923edccef70af60304de7b2bfdf109847e75188d21aa508e0"
+}
