@@ -56,7 +56,7 @@ jobs:
             --security-opt no-new-privileges --user 10001:10001 --memory=64m --cpus=0.25 \
             -p 127.0.0.1:59681:9001 -e CONNECTOR_SERVICE_IDENTIFIER=zlmediakit \
             -e CONNECTOR_INSTANCE_ID=zlm-ci -e CONNECTOR_LISTEN_ADDR=:9001 \
-            ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit@sha256:bbb4b1cc0130b3a29e18410ed4c5a567c9682487400d8ba60f952c382674983a
+            ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit@sha256:81514aec812622f5c40ee1eba3177762586eb20c0169410adaac07578373f3da
           curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:59681/health
           curl -fsS http://127.0.0.1:59681/api/v1/form/config | python3 -c 'import json,sys; assert "ZLMediaKit" in json.dumps(json.load(sys.stdin))'
       - if: always()

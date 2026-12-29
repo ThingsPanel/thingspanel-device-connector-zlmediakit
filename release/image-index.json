@@ -1,19 +1,18 @@
 {
-  "image": "ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit@sha256:bbb4b1cc0130b3a29e18410ed4c5a567c9682487400d8ba60f952c382674983a",
-  "source_commit": "737c5e3",
+  "image": "ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit@sha256:81514aec812622f5c40ee1eba3177762586eb20c0169410adaac07578373f3da",
+  "source_commit": "99b6a3b",
+  "version": "1.0.1",
   "public_anonymous_pull": true,
   "platforms": [
     {
-      "os": "linux",
       "architecture": "amd64",
-      "manifest_digest": "sha256:228b7c1a13d0a1ebc0f6c85a4152722a6a90f899b983e30055b74e0157777a66",
-      "image_id": "sha256:2b57a9e3507a1d6663cbabfd8bc222a1008052804818807b9c40c3da5e8a0030"
+      "image_id": "sha256:df7097952047cb459f2423ba21c95f880968487867c6b15ecb457a89c5ae90cd",
+      "manifest_digest": "sha256:4d6ed69c5cf6715256dbae0ad5d464819e3d49a604beb3465b9b87fe72ee7f1f"
     },
     {
-      "os": "linux",
       "architecture": "arm64",
-      "manifest_digest": "sha256:56ef55aacc8bd977e8f602c9700e07304d093af83bd4685ac48f18ed32cb5eb9",
-      "image_id": "sha256:2da829ea0f0793985c4d0c4adf05e032c9338b2293fe1370905d1c25f5facd18"
+      "image_id": "sha256:73f4539304964e202866998ec3a66f50c52ab19a7479fb7e297516759dc77d63",
+      "manifest_digest": "sha256:b9f8455525f7f0f9f7fdbb5b7a0ae2b0066d14cdb4b25766044cba63d9739cd3"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "id": "zlmediakit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "service",
   "description": "ZLMediaKit video streams via existing REST API",
-  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_id": "sha256:73f4539304964e202866998ec3a66f50c52ab19a7479fb7e297516759dc77d63",
   "image_platform": "linux/arm64",
   "entrypoint": "/app",
   "args": [],

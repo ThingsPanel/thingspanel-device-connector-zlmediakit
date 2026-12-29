@@ -1,0 +1,47 @@
+{
+  "plugin_id": "zlmediakit",
+  "version": "1.0.1",
+  "name": "ZLMediaKit 视频流接入",
+  "summary": "直连已有 ZLMediaKit，按 vhost/app/stream 合并多协议视频流，发现绑定、监测流状态与读者数，并按需获取现有服务的播放地址。适用于安防消防视频系统，不需要 WVP。",
+  "repository_url": "https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit",
+  "documentation_url": "https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit/blob/main/README.md",
+  "image": "ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit@sha256:81514aec812622f5c40ee1eba3177762586eb20c0169410adaac07578373f3da",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "license": "MIT",
+  "category": "device",
+  "changelog": "修正镜像打包兼容：来源与许可改用 OCI 索引注解，满足安装器镜像白名单；接入接口和运行代码保持不变。",
+  "content": {
+    "use_cases": [
+      "安防消防已有流媒体系统的视频流发现、绑定与在线监测。",
+      "直接接入独立 ZLMediaKit 实例，无需 WVP 或国标信令。"
+    ],
+    "prerequisites": [
+      "已有 ZLMediaKit 服务，启用支持 secret 认证的 getMediaList HTTP API。",
+      "ThingsPanel 安装器已纳入对应受信任签名目录并能注入托管运行身份和设备 MQTT 配置。",
+      "观看者可访问配置的播放根地址；现有视频服务负责播放鉴权、编码兼容与网络端口。"
+    ],
+    "setup_steps": [
+      "安装 zlmediakit 插件并创建租户服务接入点。",
+      "填写 API 根地址和 Secret，按需填写 HTTP(S)、RTSP(S)、RTMP(S) 播放根地址。",
+      "发现并绑定所需 app/stream，检查流状态、上游可达性、读者数与观测时间。",
+      "对绑定设备请求 action=play，将返回的当前协议地址交给已有播放器。"
+    ],
+    "faq": [
+      {
+        "question": "插件会创建拉流、转码或录像吗？",
+        "answer": "不会。只发现和监测已有注册流，并返回已有服务的播放地址。"
+      },
+      {
+        "question": "为什么服务不通时没有直接把流标记下线？",
+        "answer": "网络或认证失败只表明上游不可达；流下线必须由成功的流列表观测确认。请同时查看 upstream_reachable 与 observed_at。"
+      },
+      {
+        "question": "是否包含浏览器播放页面或动态播放令牌？",
+        "answer": "通过标准命令回调返回播放地址，使用已有播放器与上游 on_play 或代理鉴权；不内置播放页面或生成动态授权。"
+      }
+    ]
+  }
+}

@@ -4,6 +4,8 @@
 
 不需要 WVP，不提供 GB28181 信令；不创建拉流代理、转流、转码、录像或存储。ZLMediaKit 的流注册由原有视频系统负责。插件不内置 ZLMediaKit 或播放器，也不绕过上游播放鉴权。
 
+当前安装器请使用 **1.0.1 及以上版本**。1.0.0 的镜像标签不符合已核对安装器的镜像白名单要求；1.0.1 将来源和许可元数据保留在 OCI 索引注解及镜像内许可证文件中。
+
 ## 安装条件
 
 - ThingsPanel 服务接入与托管运行身份接口；Go SDK 固定 v1.1.0。
@@ -44,7 +46,7 @@
 
 ```sh
 go test -race ./...
-docker build -t ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit:1.0.0 .
+docker build -t ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit:1.0.1 .
 ```
 
 本地仅健康和表单检查可不接平台：

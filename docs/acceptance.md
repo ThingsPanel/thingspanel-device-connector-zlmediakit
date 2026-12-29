@@ -1,27 +1,33 @@
 # 验证记录
 
-版本：1.0.0；验证记录更新至 2026-12-29。源代码与平台安装验收分列。
+当前修正版：1.0.1，镜像构建源 99b6a3b，2026-12-29。运行代码与 1.0.0 相同，仅修正镜像元数据并扩充实际媒体测试。
 
-| 层次 | 结果 | 证据 |
-| --- | --- | --- |
-| API 模拟 | 通过 | go test -race：多协议合并、跨 vhost 标识、分页、离线拒绝播放、URL 转义、异常不回显密钥 |
-| 生命周期模拟 | 通过 | 启动对账恢复、配置更新、删除绑定；使用模拟平台 |
-| 真实 MQTT + 合成 API | 通过 | 独立本地 Mosquitto，在线→下线→恢复、API 不可达、解绑停止上报 |
-| 真实 ZLMediaKit + 合成媒体 | 通过 RTSP 与上下线 | 独立上游容器，合成 H.264 160×90 / 5 fps，实际解码 3 帧；停推后注销且拒绝播放 |
-| HLS / HTTP-FLV / RTMP 播放 | URL 映射有单测；未实播验收 | 本轮上游返回的注册协议未含 HLS，因此不声称完成 HLS 解码 |
-| 镜像 | 公开可拉取 amd64 / arm64 | 固定摘要和每架构 config digest 见 release/image-index.json |
-| 容器限制 | amd64 实际运行通过 | 非 root、只读文件系统、去除 capabilities、64 MiB、无持久卷；健康与表单检查通过 |
-| ThingsPanel 平台读回 | 未验 | 本机既有 CE 62713/28080 API 返回 502，随后 Docker daemon 不可达；未重启或修改共享平台 |
-| 正式签名目录安装 | 未验 | 按要求不改共享签名目录；提供每架构安装条目，需维护方纳入受信目录 |
-| 现场设备 | 未验 | 无用户现场上游服务；不宣称摄像头品牌兼容 |
+| 层次 | 实测结果 |
+| --- | --- |
+| API / 生命周期模拟 | race / vet 通过；合并、跨 vhost、分页、认证错误、解绑、配置更新、重启恢复 |
+| 独立真实 MQTT + 合成 API | 上线→下线→恢复、不可达和解绑停止发送通过 |
+| 本机真实 arm64 ZLMediaKit + 合成视频 | RTSP、HTTP-FLV、RTMP 各解码 3 帧；停推注销/离线拒绝通过，TestRealZLMediaKit 36.82s |
+| HLS | 未列入本次 getMediaList 注册协议，未通过 HLS 实播验收 |
+| 双架构修正镜像 | 匿名读取 amd64/arm64 索引与 config digest 通过，Config.Labels 均为空，许可证文件仍随镜像分发 |
+| 独立签名 Agent 安装 | arm64 通过：有效目录接受、篡改目录拒绝、prepare/grant/activate 正式 1.0.1 镜像 |
+| 安装器运行限制 | 实际 UID 65534:65534、只读根文件系统、64 MiB、0.1 CPU、16 PID、cap-drop ALL、no-new-privileges；HTTP 健康通过 |
+| 真实本地 ThingsPanel | 专属租户、合法租户运行身份、独立服务、平台表单与多协议发现通过；完整绑定/遥测/重启/解绑未通过 |
+| 平台阻塞 | 验收中共享实验后端进入 Restarting (2)，58145 连接被拒。没有重启、修补或改写共享平台。不能以发现成功替代遥测读回 |
+| 正式默认目录 / 安装页面 | 未验证；本轮仅用独立 Agent、独立测试签名根和目录，未修改共享或生产签名目录 |
+| 现场上游 / 品牌摄像头 | 未验证；媒体均为本任务生成的无声 160×90 / 5fps H.264 |
 
-- 基础 CI/镜像：[52414080598](https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit/actions/runs/52414080598)
-- 容器限制与真实上游复核：[52414745988](https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit/actions/runs/52414745988)，两个 job 均通过。
-- 真实上游：[52414314523](https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit/actions/runs/52414314523)，TestRealZLMediaKit 20.88s 通过。
-- 本轮真实上游镜像摘要：`sha256:891e5e16929312ab6a97b87fcf6777e3217e752143d8e8d6d18aa5e12cfcc74f`，仅用于隔离测试，不随插件分发。
+## 1.0.0 安装兼容问题
 
-复现 MQTT 验证：先启动独立匿名本地 broker，再运行 `ZLM_TEST_MQTT=tcp://127.0.0.1:59683 go test -race -v ./...`。默认 `go test` 跳过外部 broker 测试。匿名 MQTT 端口仅绑定回环地址。
+1.0.0 两个 OCI Config.Labels 导致现用 Agent 的 safePreparationImage 拒绝 prepare（400 outside allowlist）。1.0.1 将来源及 MIT 元数据移至 OCI index annotations，保留镜像内完整许可证；同一 Agent 接受 1.0.1 并启动成功。没有修改 Agent 或放宽其策略。
 
-真实媒体测试见 real_upstream_test.go 与 CI 的 upstream job；测试会向指定的隔离上游推送并停止一条合成流，不能指向生产。插件生产代码只调用 getMediaList，不包含推流测试行为。
+- [1.0.1 CI：test / upstream / image 均通过](https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit/actions/runs/52418091243)
+- [镜像摘要与各架构 ID](../release/image-index.json)
+- [本地补验摘要](evidence/local-acceptance.json)
 
-资源中心：投稿 `bf9c7d60-e28d-43f8-a364-71630967b47b`，`zlmediakit / 1.0.0 / device`，已提交并读回为 `pending`。未审批；未宣称已上架。场景资料为安防消防；投稿接口无独立行业字段。
+## 资源中心
+
+原投稿 bf9c7d60-e28d-43f8-a364-71630967b47b：zlmediakit / 1.0.0 / device。2026-12-29 已通过登录后的审批列表只读确认仍待审。未重提、未审批。该投稿仍引用不兼容镜像，不应直接批准。1.0.1 清单已准备在 marketplace/manifest-1.0.1.draft.json，尚未提交，待用户安排旧稿处理。
+
+## 恢复验收的条件
+
+由实验平台维护方恢复现有后端并确认稳定后，复用专属测试租户完成真实绑定、遥测读回、读者数变化、流注销/恢复、配置变化、重启与解绑。测试账户路径已加入本机验收授权索引。正式受信目录纳入和现场设备仍须各自维护方处理。

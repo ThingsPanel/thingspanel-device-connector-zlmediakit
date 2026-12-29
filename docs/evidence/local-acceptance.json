@@ -1,0 +1,53 @@
+{
+  "version": "1.0.1",
+  "source_commit": "99b6a3b",
+  "image": "ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit@sha256:81514aec812622f5c40ee1eba3177762586eb20c0169410adaac07578373f3da",
+  "media": {
+    "passed": true,
+    "source_commit": "99b6a3b",
+    "environment": "local native arm64 ZLMediaKit container, silent synthetic H264 160x90 5fps",
+    "upstream_image": "sha256:891e5e16929312ab6a97b87fcf6777e3217e752143d8e8d6d18aa5e12cfcc74f",
+    "protocols_decoded": [
+      "rtsp",
+      "http_flv",
+      "rtmp"
+    ],
+    "frames_each": 3,
+    "merged_discovery": true,
+    "unregister_observed": true,
+    "offline_play_rejected": true,
+    "test_duration_seconds": 36.82,
+    "hls_returned_by_discovery": false,
+    "checked_at": "2026-12-29T00:38:59.366932+00:00"
+  },
+  "signed_agent": {
+    "catalog_valid": true,
+    "tampered_catalog_rejected": true,
+    "prepare": true,
+    "grant": true,
+    "activate": true,
+    "architecture": "arm64",
+    "uid": "65534:65534",
+    "readonly": true,
+    "memory_bytes": 67108864,
+    "nano_cpus": 100000000,
+    "pids_limit": 16,
+    "cap_drop": [
+      "ALL"
+    ],
+    "no_new_privileges": true
+  },
+  "platform": {
+    "tenant_and_identity_created": true,
+    "form": true,
+    "discovery_merged": true,
+    "telemetry_readback": false,
+    "blocker": "shared local backend restarting with exit 2; direct API refused connection"
+  },
+  "market": {
+    "version": "1.0.0",
+    "status": "pending",
+    "read_only_check": true,
+    "new_version_submitted": false
+  }
+}
