@@ -1,0 +1,5 @@
+.build/
+*.private*
+.env
+*.log
+.DS_Store
