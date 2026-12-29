@@ -81,6 +81,6 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: ghcr.io/thingspanel/thingspanel-device-connector-zlmediakit:${{ steps.version.outputs.tag }}
-          labels: |
-            org.opencontainers.image.source=https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit
-            org.opencontainers.image.licenses=MIT
+          annotations: |
+            index:org.opencontainers.image.source=https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit
+            index:org.opencontainers.image.licenses=MIT

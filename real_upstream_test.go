@@ -78,18 +78,24 @@ func TestRealZLMediaKit(t *testing.T) {
 	if json.Unmarshal([]byte(r.Message), &response) != nil || response.URLs["rtsp"] == "" {
 		t.Fatal("no RTSP playback address")
 	}
-	decode := exec.CommandContext(ctx, "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-rtsp_transport", "tcp", "-i", response.URLs["rtsp"], "-an", "-frames:v", "3", "-f", "null", "-")
-	if _, e = decode.CombinedOutput(); e != nil {
-		t.Fatal("real RTSP decoding failed")
-	}
-	if response.URLs["hls"] != "" {
-		decode = exec.CommandContext(ctx, "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-i", response.URLs["hls"], "-an", "-frames:v", "3", "-f", "null", "-")
-		if _, e = decode.CombinedOutput(); e != nil {
-			t.Fatal("real HLS decoding failed")
+	for _, protocol := range []string{"rtsp", "http_flv", "rtmp", "hls"} {
+		address := response.URLs[protocol]
+		if address == "" {
+			continue
 		}
-		t.Log("HLS address decoded three synthetic frames")
+		args := []string{"-nostdin", "-hide_banner", "-loglevel", "error", "-threads", "1"}
+		if protocol == "rtsp" {
+			args = append(args, "-rtsp_transport", "tcp")
+		}
+		args = append(args, "-i", address, "-an", "-frames:v", "3", "-f", "null", "-")
+		decode := exec.CommandContext(ctx, "ffmpeg", args...)
+		if _, e = decode.CombinedOutput(); e != nil {
+			t.Fatalf("real %s decoding failed", protocol)
+		}
+		t.Logf("%s address decoded three synthetic frames", protocol)
 	}
-	t.Log("merged multi-protocol discovery and RTSP address decoded three synthetic frames")
+	t.Log("merged multi-protocol discovery passed")
+
 	_ = publisher.Process.Kill()
 	_ = publisher.Wait()
 	stopped = true

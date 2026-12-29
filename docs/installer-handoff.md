@@ -17,3 +17,7 @@
 5. 独立测试租户添加 ZLMediaKit 接入点、发现并绑定合成流，读回遥测；停推、恢复、改接入配置、解绑和重启后再次核对。真实现场上游还需单独验收。
 
 本轮未改共享签名目录，也未完成目标平台签名安装/遥测读回。真实 ZLMediaKit 流与媒体解码验证不替代此关口。完整步骤依据 ThingsPanel Connector Kit 的 [发布安装指南](https://github.com/ThingsPanel/thingspanel-connector-kit/blob/main/docs/publish-and-install.md)。
+
+## 1.0.1 打包兼容修正
+
+实际本地签名 Agent 验收发现其 safePreparationImage 会拒绝带 Config.Labels 的镜像。1.0.0 含两个 OCI 标签，因此 prepare 被拒；1.0.1 将来源与 MIT 元数据移至 OCI 索引 annotations，镜像内 LICENSE/第三方声明保留，运行代码和 API 不变。1.0.0 原投稿仅查询，不重提或审批；1.0.1 资源中心资料另待原投稿处理后对齐。
