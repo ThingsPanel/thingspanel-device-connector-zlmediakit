@@ -10,12 +10,13 @@
 | 真实 ZLMediaKit + 合成媒体 | 通过 RTSP 与上下线 | 独立上游容器，合成 H.264 160×90 / 5 fps，实际解码 3 帧；停推后注销且拒绝播放 |
 | HLS / HTTP-FLV / RTMP 播放 | URL 映射有单测；未实播验收 | 本轮上游返回的注册协议未含 HLS，因此不声称完成 HLS 解码 |
 | 镜像 | 公开可拉取 amd64 / arm64 | 固定摘要和每架构 config digest 见 release/image-index.json |
-| 容器限制 | 正在追加独立 CI 验证 | 非 root、只读文件系统、去除 capabilities、64 MiB、无持久卷 |
+| 容器限制 | amd64 实际运行通过 | 非 root、只读文件系统、去除 capabilities、64 MiB、无持久卷；健康与表单检查通过 |
 | ThingsPanel 平台读回 | 未验 | 本机既有 CE 62713/28080 API 返回 502，随后 Docker daemon 不可达；未重启或修改共享平台 |
 | 正式签名目录安装 | 未验 | 按要求不改共享签名目录；提供每架构安装条目，需维护方纳入受信目录 |
 | 现场设备 | 未验 | 无用户现场上游服务；不宣称摄像头品牌兼容 |
 
 - 基础 CI/镜像：[52414080598](https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit/actions/runs/52414080598)
+- 容器限制与真实上游复核：[52414745988](https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit/actions/runs/52414745988)，两个 job 均通过。
 - 真实上游：[52414314523](https://github.com/ThingsPanel/thingspanel-device-connector-zlmediakit/actions/runs/52414314523)，TestRealZLMediaKit 20.88s 通过。
 - 本轮真实上游镜像摘要：`sha256:891e5e16929312ab6a97b87fcf6777e3217e752143d8e8d6d18aa5e12cfcc74f`，仅用于隔离测试，不随插件分发。
 
